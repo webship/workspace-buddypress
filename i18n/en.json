@@ -1,0 +1,11 @@
+[
+  "--install --add-users --sample-content` from a sites folder (dev, test, sandboxes, demos):",
+  "--run \"bp component list\"`.",
+  "` says what the community holds; with `--add-users`, `--cancel-users`, `--sample-content` or `--tidy` it changes it.",
+  "` sets up webship-js with the BuddyPress step pack and the WordPress pack it extends; `--run` runs the suite.",
+  "`bash cmd-buddypress-project.sh",
+  "`bash cmd-tools-buddypress-community.sh",
+  "`bash cmd-tools-testing.sh",
+  "in a container like every other project: on DDEV by default, at https://",
+  "WP-CLI (with the community's own `bp` commands) is the WordPress plugin's tool: `bash cmd-tools-wordpress-cli.sh"
+]

@@ -1,5 +1,9 @@
 # @webship.co/workspace-buddypress
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-buddypress) · [GitHub](https://github.com/webship/workspace-buddypress) · [Issues](https://github.com/webship/workspace-buddypress/issues) · [Releases](https://github.com/webship/workspace-buddypress/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/buddypress) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 BuddyPress for the [Webship Workspace](https://github.com/webship/workspace) dashboard, on top of its
 WordPress plugin ([`@webship.co/workspace-wordpress`](https://github.com/webship/workspace-wordpress)):
 a builder that makes a real community in a container — WordPress with the free BuddyPress plugin and the
@@ -18,7 +22,7 @@ It is made from the reference platform plugin, `@webship.co/workspace-wordpress`
 made by that plugin's builder, and WP-CLI (with the community's own `wp bp` commands) is that plugin's tool
 (`cmd-tools-wordpress-cli.sh`).
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -27,6 +31,8 @@ bash core/scripts/plugins.sh --activate buddypress --with-needs                 
 bash core/scripts/plugins.sh --install buddypress                                       # the builder, the tool, functions, args, AI items
 bash core/scripts/plugins.sh --configure buddypress                                     # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require buddypress --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays. The WordPress plugin
@@ -328,3 +334,17 @@ After changing a text a person reads, run `WORKSPACE_APP=<core>/core/workspace-a
 ## Sponsor
 
 Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of BuddyPress (the build makes them with its own tools).
+
+| User | Role in BuddyPress | What they can do |
+| --- | --- | --- |
+| `administrator` | administrator | The site and the community settings |
+| `organizer` | subscriber; group Administrator (Organizer in some templates) | Runs groups: settings, members, invitations |
+| `moderator` | subscriber; group Moderator | Edits and removes group posts |
+| `member` | subscriber | Friends, groups, messages, activity |
+| `newcomer` | subscriber (no groups, no friends) | A fresh member, empty-state cases |
+
+Roles as BuddyPress documents them: https://codex.buddypress.org/administrator-guide/groups/
